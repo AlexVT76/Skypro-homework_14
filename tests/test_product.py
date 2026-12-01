@@ -82,3 +82,31 @@ def test_new_product_duplicate_keeps_higher_price():
     p = Product.new_product(data, existing)
     assert p.quantity == 8
     assert p.price == 60000.0
+
+
+def test_product_str():
+    p = Product("Телефон", "Смартфон", 50000.0, 5)
+    assert str(p) == "Телефон, 50000.0 руб. Остаток: 5 шт."
+
+
+def test_product_str_example_from_task():
+    p = Product("Лего", "Конструктор", 80.0, 15)
+    assert str(p) == "Лего, 80.0 руб. Остаток: 15 шт."
+
+
+def test_product_add():
+    a = Product("Яблоко", "Зелёное", 100.0, 10)
+    b = Product("Груша", "Жёлтая", 200.0, 2)
+    assert a + b == 1400
+
+
+def test_product_add_returns_number():
+    p1 = Product("Яблоко", "", 10.0, 5)
+    p2 = Product("Груша", "", 20.0, 3)
+    assert isinstance(p1 + p2, (int, float))
+
+
+def test_product_add_wrong_type_raises():
+    p = Product("Яблоко", "", 10.0, 5)
+    with pytest.raises(TypeError):
+        p + 100

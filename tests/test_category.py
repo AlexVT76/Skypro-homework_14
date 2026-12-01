@@ -121,3 +121,22 @@ def test_products_getter_reflects_quantity_change():
     cat.add_product(p)
     Product.new_product({"name": "Яблоко", "description": "Зелёное", "price": 12.0, "quantity": 3}, cat.products_list)
     assert "Яблоко, 12.0 руб. Остаток: 8 шт.\n" in cat.products
+
+
+def test_category_str_counts_total_quantity():
+    cat = Category("Бытовая техника", "Техника для дома")
+    cat.add_product(Product("Чайник", "Электрический", 2999.99, 10))
+    cat.add_product(Product("Утюг", "Паровой", 3499.5, 5))
+    assert str(cat) == "Бытовая техника, количество продуктов: 15 шт."
+
+
+def test_category_str_empty():
+    cat = Category("Электроника", "Гаджеты")
+    assert str(cat) == "Электроника, количество продуктов: 0 шт."
+
+
+def test_category_str_example_from_task():
+    cat = Category("Смартфоны", "")
+    for _ in range(200):
+        cat.add_product(Product("Телефон", "", 1000.0, 1))
+    assert str(cat) == "Смартфоны, количество продуктов: 200 шт."
