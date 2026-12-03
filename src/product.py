@@ -48,3 +48,59 @@ class Product:
             f"Product(name={self.name!r}, description={self.description!r}, "
             f"price={self._price}, quantity={self.quantity})"
         )
+
+
+class Smartphone(Product):
+    """Класс смартфона."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: str,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+    def __repr__(self) -> str:
+        return (
+            f"Smartphone(name={self.name!r}, description={self.description!r}, "
+            f"price={self._price}, quantity={self.quantity}, "
+            f"efficiency={self.efficiency!r}, model={self.model!r}, "
+            f"memory={self.memory}, color={self.color!r})"
+        )
+
+
+class LawnGrass(Product):
+    """Класс газонной травы."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
+
+    def __repr__(self) -> str:
+        return (
+            f"LawnGrass(name={self.name!r}, description={self.description!r}, "
+            f"price={self._price}, quantity={self.quantity}, "
+            f"country={self.country!r}, "
+            f"germination_period={self.germination_period}, color={self.color!r})"
+        )
