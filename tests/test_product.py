@@ -1,6 +1,6 @@
 import pytest
 
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 def test_product_initialization(sample_product):
@@ -110,3 +110,42 @@ def test_product_add_wrong_type_raises():
     p = Product("Яблоко", "", 10.0, 5)
     with pytest.raises(TypeError):
         p + 100
+
+
+def test_smartphone_is_product_subclass(smartphone):
+    assert isinstance(smartphone, Product)
+
+
+def test_smartphone_new_attributes(smartphone):
+    assert smartphone.efficiency == "A17 Pro"
+    assert smartphone.model == "15 Pro"
+    assert smartphone.memory == 256
+    assert smartphone.color == "черный"
+
+
+def test_smartphone_inherited_attributes(smartphone):
+    assert smartphone.name == "iPhone 15"
+    assert smartphone.description == "Смартфон Apple"
+    assert smartphone.price == 90_000
+    assert smartphone.quantity == 5
+
+
+def test_smartphone_str(smartphone):
+    assert str(smartphone) == "iPhone 15, 90000 руб. Остаток: 5 шт."
+
+
+def test_lawn_grass_is_product_subclass(grass):
+    assert isinstance(grass, Product)
+
+
+def test_lawn_grass_new_attributes(grass):
+    assert grass.country == "Россия"
+    assert grass.germination_period == 14
+    assert grass.color == "зеленый"
+
+
+def test_lawn_grass_inherited_attributes(grass):
+    assert grass.name == "Мятлик"
+    assert grass.description == "Газонная трава"
+    assert grass.price == 500
+    assert grass.quantity == 20
