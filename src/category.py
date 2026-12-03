@@ -28,7 +28,7 @@ class Category:
     def products(self) -> str:
         result = ""
         for product in self.__products:
-            result += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
+            result += f"{str(product)}\n"  # оптимизация из задания: str(product) уже даёт нужный формат
         return result
 
     @property
