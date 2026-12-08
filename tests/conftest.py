@@ -1,7 +1,7 @@
 import pytest
 
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 @pytest.fixture
@@ -37,3 +37,40 @@ def reset_counters():
     Category.category_count = 0
     Category.product_count = 0
     yield
+
+
+@pytest.fixture
+def product() -> Product:
+    return Product("Гвозди", "Строительные гвозди", 100, 500)
+
+
+@pytest.fixture
+def smartphone() -> Smartphone:
+    return Smartphone(
+        "iPhone 15",
+        "Смартфон Apple",
+        90_000,
+        5,
+        efficiency="A17 Pro",
+        model="15 Pro",
+        memory=256,
+        color="черный",
+    )
+
+
+@pytest.fixture
+def grass() -> LawnGrass:
+    return LawnGrass(
+        "Мятлик",
+        "Газонная трава",
+        500,
+        20,
+        country="Россия",
+        germination_period=14,
+        color="зеленый",
+    )
+
+
+@pytest.fixture
+def category() -> Category:
+    return Category("Сад и техника", "Всё для дома")

@@ -140,3 +140,31 @@ def test_category_str_example_from_task():
     for _ in range(200):
         cat.add_product(Product("Телефон", "", 1000.0, 1))
     assert str(cat) == "Смартфоны, количество продуктов: 200 шт."
+
+
+def test_add_product_to_category(category, product):
+    category.add_product(product)
+    assert category.products_list[0] is product
+
+
+def test_add_inheritors_to_category(category, smartphone, grass):
+    category.add_product(smartphone)
+    category.add_product(grass)
+    assert len(category.products_list) == 2
+
+
+def test_add_str_to_category_raises(category):
+    with pytest.raises(TypeError):
+        category.add_product("строка вместо товара")
+
+
+def test_add_dict_to_category_raises(category):
+    with pytest.raises(TypeError):
+        category.add_product({"name": "не продукт"})
+
+
+def test_product_count_not_incremented_on_error(category):
+    before = Category.product_count
+    with pytest.raises(TypeError):
+        category.add_product(123)
+    assert Category.product_count == before
