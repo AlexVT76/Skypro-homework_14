@@ -102,19 +102,11 @@ class Smartphone(Product):
         memory: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.efficiency = efficiency
         self.model = model
         self.memory = memory
         self.color = color
-
-    def __repr__(self) -> str:
-        return (
-            f"Smartphone(name={self.name!r}, description={self.description!r}, "
-            f"price={self._price}, quantity={self.quantity}, "
-            f"efficiency={self.efficiency!r}, model={self.model!r}, "
-            f"memory={self.memory}, color={self.color!r})"
-        )
+        super().__init__(name, description, price, quantity)
 
 
 class LawnGrass(Product):
@@ -130,15 +122,7 @@ class LawnGrass(Product):
         germination_period: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.country = country
         self.germination_period = germination_period
         self.color = color
-
-    def __repr__(self) -> str:
-        return (
-            f"LawnGrass(name={self.name!r}, description={self.description!r}, "
-            f"price={self._price}, quantity={self.quantity}, "
-            f"country={self.country!r}, germination_period={self.germination_period}, "
-            f"color={self.color!r})"
-        )
+        super().__init__(name, description, price, quantity)
