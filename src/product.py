@@ -50,6 +50,8 @@ class Product(MixinPrintInfo, BaseProduct):
     """Класс продукта магазина."""
 
     def __init__(self, name: str, description: str, price: float, quantity: int):
+        if quantity == 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         super().__init__(name, description, price, quantity)
 
     @property
