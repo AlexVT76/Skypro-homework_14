@@ -211,3 +211,63 @@ def test_repr_contains_class_name_and_params(smartphone):
     r = repr(smartphone)
     assert r.startswith("Smartphone(")
     assert "iPhone 15" in r
+
+
+def test_product_zero_quantity_raises_value_error():
+
+    with pytest.raises(ValueError) as exc_info:
+        Product("Товар", "Описание", 100.0, 0)
+    assert str(exc_info.value) == "Товар с нулевым количеством не может быть добавлен"
+
+
+def test_smartphone_zero_quantity_raises():
+
+    with pytest.raises(ValueError):
+        Smartphone(
+            name="iPhone",
+            description="Смартфон",
+            price=100000.0,
+            quantity=0,
+            efficiency="высокая",
+            model="15",
+            memory=256,
+            color="чёрный",
+        )
+
+
+def test_lawn_grass_zero_quantity_raises():
+
+    with pytest.raises(ValueError):
+        LawnGrass(
+            name="Трава",
+            description="Газонная",
+            price=500.0,
+            quantity=0,
+            country="Россия",
+            germination_period=14,
+            color="зелёный",
+        )
+
+
+def test_product_valid_creation():
+
+    p = Product("Чай", "Чёрный листовой", 300.0, 5)
+    assert p.name == "Чай"
+    assert p.quantity == 5
+    assert p.price == 300.0
+
+
+def test_product_add_returns_total_cost():
+
+    p1 = Product("Кофе", "Арабика", 500.0, 2)
+    p2 = Product("Какао", "Порошок", 300.0, 3)
+    # (500 * 2) + (300 * 3) = 1000 + 900 = 1900
+    assert p1 + p2 == 1900.0
+
+
+def test_product_add_different_classes_raises_type_error():
+
+    p = Product("Товар", "Описание", 100.0, 1)
+    s = Smartphone("Смартфон", "Описание", 20000.0, 1, "высокая", "X", 128, "белый")
+    with pytest.raises(TypeError):
+        _ = p + s
