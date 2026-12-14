@@ -189,3 +189,50 @@ def test_order_rejects_not_product():
 def test_order_str(smartphone):
     order = Order("Покупка iPhone", "Заказ смартфона", smartphone, 2)
     assert str(order) == "Заказ «Покупка iPhone»: iPhone 15, 2 шт. на сумму 180000 руб."
+
+
+def test_category_empty_middle_price():
+
+    category = Category("Пустая", "Нет товаров", [])
+    assert category.middle_price() == 0.0
+
+
+def test_category_middle_price_with_products():
+
+    category = Category("Электроника", "Техника", [])
+    p1 = Product("Наушники", "Беспроводные", 5000.0, 10)
+    p2 = Product("Колонка", "Bluetooth", 3000.0, 5)
+    category.add_product(p1)
+    category.add_product(p2)
+    # (5000 + 3000) / 2 = 4000
+    assert category.middle_price() == 4000.0
+
+
+def test_category_middle_price_single_product():
+    """Если товар один, middle_price равен его цене."""
+    category = Category("Одиночка", "Один товар", [])
+    category.add_product(Product("Клавиатура", "Механическая", 7000.0, 3))
+    assert category.middle_price() == 7000.0
+
+
+def test_category_add_product_type_check():
+
+    category = Category("Товары", "Разные", [])
+    with pytest.raises(TypeError) as exc_info:
+        category.add_product("не товар")
+    assert "В категорию можно добавлять только объекты класса Product" in str(exc_info.value)
+
+
+def test_order_total_cost_calculation():
+
+    product = Product("Мышь", "Беспроводная", 2500.0, 10)
+    order = Order("Заказ 1", "Мышки", product, 3)
+    # 2500 * 3 = 7500
+    assert order.total_cost == 7500.0
+
+
+def test_order_invalid_product_raises_type_error():
+
+    with pytest.raises(TypeError) as exc_info:
+        Order("Заказ", "Описание", "не товар", 1)
+    assert "В заказ можно добавить только объект класса Product" in str(exc_info.value)
