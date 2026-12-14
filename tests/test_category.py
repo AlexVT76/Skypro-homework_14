@@ -1,6 +1,7 @@
 import pytest
 
-from src.category import Category, Product
+from src.category import Category, Order
+from src.product import LawnGrass, Product, Smartphone
 
 
 def test_category_initialization_with_products(sample_category_with_products):
@@ -168,3 +169,23 @@ def test_product_count_not_incremented_on_error(category):
     with pytest.raises(TypeError):
         category.add_product(123)
     assert Category.product_count == before
+
+
+def test_order_total_cost(smartphone):
+    order = Order("Покупка iPhone", "Заказ смартфона", smartphone, 2)
+    assert order.total_cost == 180_000
+
+
+def test_order_accepts_inheritors(grass):
+    order = Order("Заказ травы", "Описание", grass, 5)
+    assert order.total_cost == 2_500
+
+
+def test_order_rejects_not_product():
+    with pytest.raises(TypeError):
+        Order("Покупка", "Описание", "не товар", 1)
+
+
+def test_order_str(smartphone):
+    order = Order("Покупка iPhone", "Заказ смартфона", smartphone, 2)
+    assert str(order) == "Заказ «Покупка iPhone»: iPhone 15, 2 шт. на сумму 180000 руб."

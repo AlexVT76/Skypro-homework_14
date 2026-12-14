@@ -1,6 +1,6 @@
 import pytest
 
-from src.product import LawnGrass, Product, Smartphone
+from src.product import BaseProduct, LawnGrass, Product, Smartphone
 
 
 def test_product_initialization(sample_product):
@@ -42,6 +42,7 @@ def test_price_setter_negative():
 
 def test_price_setter_message(capsys):
     p = Product("Телефон", "Смартфон", 50000.0, 5)
+    capsys.readouterr()  # сбрасываем вывод создания объекта
     p.price = -100.0
     captured = capsys.readouterr()
     assert captured.out.strip() == "Цена не должна быть нулевая или отрицательная"
@@ -149,3 +150,64 @@ def test_lawn_grass_inherited_attributes(grass):
     assert grass.description == "Газонная трава"
     assert grass.price == 500
     assert grass.quantity == 20
+
+
+def test_smartphone_is_product_subclass(smartphone):
+    assert isinstance(smartphone, Product)
+    assert isinstance(smartphone, BaseProduct)
+
+
+def test_smartphone_new_attributes(smartphone):
+    assert smartphone.efficiency == "A17 Pro"
+    assert smartphone.model == "15 Pro"
+    assert smartphone.memory == 256
+    assert smartphone.color == "черный"
+
+
+def test_smartphone_inherited_attributes(smartphone):
+    assert smartphone.name == "iPhone 15"
+    assert smartphone.description == "Смартфон Apple"
+    assert smartphone.price == 90_000
+    assert smartphone.quantity == 5
+
+
+def test_smartphone_str(smartphone):
+    assert str(smartphone) == "iPhone 15, 90000 руб. Остаток: 5 шт."
+
+
+def test_lawn_grass_is_product_subclass(grass):
+    assert isinstance(grass, Product)
+    assert isinstance(grass, BaseProduct)
+
+
+def test_lawn_grass_new_attributes(grass):
+    assert grass.country == "Россия"
+    assert grass.germination_period == 14
+    assert grass.color == "зеленый"
+
+
+def test_lawn_grass_inherited_attributes(grass):
+    assert grass.name == "Мятлик"
+    assert grass.description == "Газонная трава"
+    assert grass.price == 500
+    assert grass.quantity == 20
+
+
+def test_creation_info_printed_for_product(capsys):
+    Product("Продукт1", "Описание продукта", 1200, 10)
+    captured = capsys.readouterr()
+    assert "Создан объект: Product(" in captured.out
+    assert "'Продукт1'" in captured.out
+
+
+def test_creation_info_printed_for_smartphone(capsys):
+    Smartphone("iPhone 15", "Смартфон Apple", 90_000, 5, "A17 Pro", "15 Pro", 256, "черный")
+    captured = capsys.readouterr()
+    assert "Создан объект: Smartphone(" in captured.out
+    assert "'A17 Pro'" in captured.out
+
+
+def test_repr_contains_class_name_and_params(smartphone):
+    r = repr(smartphone)
+    assert r.startswith("Smartphone(")
+    assert "iPhone 15" in r

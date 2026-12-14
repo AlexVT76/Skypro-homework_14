@@ -1,17 +1,28 @@
-from typing import List, Optional
+from abc import ABC, abstractmethod
 
 from src.product import Product
 
 
-class Category:
+class BaseInfo(ABC):
+    """Абстрактный класс с общими атрибутами имени и описания."""
+
+    def __init__(self, name: str, description: str):
+        self.name = name
+        self.description = description
+
+    @abstractmethod
+    def __str__(self) -> str:
+        """Строковое представление."""
+
+
+class Category(BaseInfo):
     """Класс категории товаров."""
 
     category_count: int = 0
     product_count: int = 0
 
     def __init__(self, name: str, description: str, products: list | None = None):
-        self.name = name
-        self.description = description
+        super().__init__(name, description)
         self.__products = []
 
         if products:
@@ -30,7 +41,7 @@ class Category:
     def products(self) -> str:
         result = ""
         for product in self.__products:
-            result += f"{str(product)}\n"  # оптимизация из задания: str(product) уже даёт нужный формат
+            result += f"{str(product)}\n"
         return result
 
     @property
@@ -43,3 +54,21 @@ class Category:
 
     def __repr__(self) -> str:
         return f"Category(name={self.name!r}, description={self.description!r})"
+
+
+class Order(BaseInfo):
+    """Класс заказа: один товар, количество и итоговая стоимость."""
+
+    def __init__(self, name: str, description: str, product: Product, quantity: int):
+        if not isinstance(product, Product):
+            raise TypeError("В заказ можно добавить только объект класса Product")
+        super().__init__(name, description)
+        self.product = product
+        self.quantity = quantity
+
+    @property
+    def total_cost(self) -> float:
+        return self.product.price * self.quantity
+
+    def __str__(self) -> str:
+        return f"Заказ «{self.name}»: {self.product.name}, " f"{self.quantity} шт. на сумму {self.total_cost} руб."
