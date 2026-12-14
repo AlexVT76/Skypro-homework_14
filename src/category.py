@@ -33,10 +33,7 @@ class Category(BaseInfo):
 
     def add_product(self, product: Product) -> None:
         if not isinstance(product, Product):
-            raise TypeError(
-                "В категорию можно добавлять только объекты класса Product "
-                "и его наследников"
-            )
+            raise TypeError("В категорию можно добавлять только объекты класса Product " "и его наследников")
         self.__products.append(product)
         Category.product_count += 1
 
@@ -82,7 +79,4 @@ class Order(BaseInfo):
         return self.product.price * self.quantity
 
     def __str__(self) -> str:
-        return (
-            f"Заказ «{self.name}»: {self.product.name}, "
-            f"{self.quantity} шт. на сумму {self.total_cost} руб."
-        )
+        return f"Заказ «{self.name}»: {self.product.name}, " f"{self.quantity} шт. на сумму {self.total_cost} руб."
